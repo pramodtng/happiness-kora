@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-body), system-ui, sans-serif;
+  --font-serif: var(--font-display), Georgia, serif;
+}
+
+@theme {
+  --color-paper: #f8f4ed;
+  --color-surface: #fdfaf6;
+  --color-ink: #1d232b;
+  --color-muted: #485568;
+  --color-maroon: #86251a;
+  --color-gold: #e99f26;
+  --color-amber-light: #ffbb50;
+  --color-line: #f1d6b4;
+  --color-teal: #246773;
+}
+
+@layer base {
+  html { @apply scroll-smooth; }
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-serif font-semibold; }
+  button, select, summary { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-teal; }
+  section[id] { scroll-margin-top: 1.25rem; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  @keyframes page-enter {
+    from { opacity: 0.96; }
+  }
+  @keyframes destination-enter {
+    from { opacity: 0.84; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .page-enter { animation: page-enter 220ms ease-out; }
+    .destination-enter { animation: destination-enter 240ms ease-out; }
+    :is(.button, .pill, .header-row nav a, .currency-picker button) {
+      transition: background-color 160ms ease-out, border-color 160ms ease-out,
+        color 160ms ease-out, box-shadow 160ms ease-out;
+    }
+  }
+  .scroll-reveal { @apply motion-reduce:transform-none! motion-reduce:opacity-100! focus-within:transform-none! focus-within:opacity-100!; }
+  .site-container { @apply mx-auto w-full max-w-[1264px] px-5 sm:px-8; }
+  .section { @apply py-16 sm:py-24 lg:py-28; }
+  .skip-link { @apply absolute left-4 top-4 z-20 -translate-y-[180%] rounded-lg bg-white px-4 py-2 focus:translate-y-0; }
+  .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-maroon px-5 py-3 text-center font-semibold text-white shadow-md hover:bg-[#702017]; }
+  .button span { @apply text-amber-light; }
+  .button-dark { @apply bg-ink hover:bg-[#303b46]; }
+  .button-gold { @apply bg-gold text-ink hover:bg-amber-light; }
+  .eyebrow { @apply text-xs font-bold tracking-[.22em] text-teal uppercase; }
+  .eyebrow.red { @apply text-maroon; }
+  .description { @apply leading-relaxed text-muted; }
+  .panel { @apply overflow-hidden rounded-[1.5rem] border border-line bg-surface shadow-[0_12px_38px_rgba(50,31,17,.045)]; }
+  .image-badge { @apply inline-flex items-center gap-2 rounded-full border border-gold/40 bg-ink/85 px-4 py-2 text-xs font-bold text-amber-light; }
+  .pills { @apply mb-9 flex flex-wrap gap-2.5 sm:gap-3; }
+  .centered-pills { @apply justify-center; }
+  .pill { @apply min-h-10 rounded-full border border-line bg-surface px-4 py-2.5 text-sm font-semibold hover:border-maroon sm:px-5; }
+  .pill[aria-pressed="true"] { @apply border-maroon bg-maroon text-white shadow-sm; }
+  .section-intro { @apply mb-10 lg:mb-14; }
+  .section-intro h2, .spirit h2 { @apply mt-3 text-[clamp(2.4rem,4.3vw,3.5rem)] leading-[1.02]; }
+  .section-intro > p:not(.eyebrow) { @apply mt-5 text-base leading-relaxed text-muted sm:text-lg; }
+  .centered { @apply mx-auto max-w-3xl text-center; }
+  .split-intro { @apply grid gap-3 lg:grid-cols-[1.7fr_1fr] lg:items-end lg:gap-10; }
+  .split-intro > p:not(.eyebrow) { @apply mt-0; }
+  .highlights { @apply grid gap-2 text-sm; }
+  .highlights li { @apply flex items-baseline gap-2.5; }
+  .highlights li span { @apply font-bold text-teal; }
+
+  .site-header { @apply border-b border-line bg-surface; }
+  .header-row { @apply flex flex-wrap items-center justify-between gap-x-5 gap-y-3 py-4; }
+  .brand { @apply inline-flex shrink-0 items-center gap-3 text-maroon; }
+  .brand strong { @apply block font-serif text-[1.55rem] leading-none sm:text-[1.65rem]; }
+  .brand small { @apply mt-1.5 block text-[.63rem] font-bold tracking-[.2em] text-teal uppercase; }
+  .brand-mark { @apply relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-2xl border border-gold/60 bg-maroon text-sm text-amber-light shadow-md sm:size-12; }
+  .brand-mark::before, .brand-mark::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-top: 1px solid #fff6e7;
+    border-left: 1px solid #fff6e7;
+    transform: rotate(45deg) skew(8deg, 8deg);
+    top: 13px;
+    left: 10px;
+  }
+  .brand-mark::after { left: 20px; top: 15px; }
+  .brand-mark span { @apply relative mt-3 grid size-5 place-items-center rounded-full border border-gold/80; }
+  .header-row nav { @apply order-last flex w-full flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold xl:order-none xl:w-auto xl:gap-6; }
+  .header-row nav a { @apply border-b-2 border-transparent py-1 hover:text-maroon; }
+  .header-row nav a[aria-current="page"] { @apply border-gold text-maroon; }
+  @media (max-width: 767px) {
+    .header-row nav { @apply gap-x-3 gap-y-1 border-t border-line pt-2 text-xs; }
+  }
+  .header-actions { @apply flex flex-wrap items-center gap-2 sm:gap-3; }
+  .header-actions .button { @apply min-h-9 px-3 py-2 text-sm sm:px-4; }
+  .currency-picker { @apply flex gap-0.5 rounded-xl border border-line bg-[#efe6da] p-1; }
+  .currency-picker button { @apply rounded-lg px-2 py-1 text-xs font-bold hover:bg-white/70; }
+  .currency-picker button[aria-pressed="true"] { @apply bg-maroon text-white; }
+
+  .page-intro { @apply border-b border-line bg-[#f1e8dd]; }
+  .page-intro-grid { @apply grid gap-6 py-8 md:grid-cols-[1fr_1.05fr] md:items-center md:gap-10 md:py-12 xl:gap-16; }
+  .page-intro-copy { @apply py-1 md:py-7; }
+  .breadcrumb { @apply mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold text-muted; }
+  .breadcrumb a { @apply text-teal underline decoration-transparent underline-offset-4 hover:decoration-current; }
+  .breadcrumb [aria-current="page"] { @apply text-maroon; }
+  .page-intro h1 { @apply max-w-[13ch] text-[clamp(2.85rem,5.1vw,4.7rem)] leading-[.96] tracking-tight; text-wrap: balance; }
+  .page-intro p { @apply mt-4 max-w-[33rem] text-base leading-relaxed text-muted md:mt-5 md:text-lg; }
+  .page-intro-photo { @apply relative aspect-[2] overflow-hidden rounded-2xl border border-line bg-paper shadow-md md:aspect-[1.7] md:rounded-3xl; }
+  .page-intro-photo img { @apply object-cover; }
+  .page-intro + .section { @apply pt-12 sm:pt-16; }
+
+  .hero { @apply relative isolate overflow-hidden text-white; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, #441e19ce, #171f2bd6 48%, #123947df);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    background: var(--color-paper);
+    bottom: -77px;
+    left: -10%;
+    width: 120%;
+    height: 100px;
+    border-radius: 50% 50% 0 0;
+  }
+  .hero-content { @apply flex flex-col items-center py-12 pb-20 text-center lg:py-14 lg:pb-24; }
+  .hero-badge { @apply mb-5 text-sm font-semibold; }
+  .hero-badge::before { content: ""; @apply size-2 shrink-0 rounded-full bg-gold; }
+  .hero h1 { @apply max-w-[57rem] text-[clamp(2.85rem,5.4vw,5.25rem)] leading-[.98] tracking-tight; text-wrap: balance; }
+  .hero h1 em, .spirit h2 em { @apply text-gold; }
+  .hero-description { @apply mt-6 max-w-[44rem] text-base leading-relaxed text-white/85 sm:mt-7 sm:text-xl; }
+  .journey-finder { @apply mt-8 grid w-full max-w-[56rem] gap-3 rounded-3xl border border-line bg-surface p-3 text-left text-ink shadow-xl sm:grid-cols-2 sm:p-4 lg:mt-10 lg:grid-cols-4; }
+  .finder-field { @apply grid min-w-0 gap-1 rounded-xl border border-line bg-paper px-3 py-2.5; }
+  .finder-field span { @apply text-xs font-bold tracking-wide text-maroon uppercase; }
+  .finder-field select { @apply w-full bg-transparent py-1 text-sm font-semibold; }
+  .hero-details { @apply mt-6 flex flex-wrap justify-center gap-x-7 gap-y-2 text-sm text-white/85 sm:mt-8; }
+  .hero-details span { @apply mr-1 text-gold; }
+
+  .destination-card { @apply grid min-[801px]:grid-cols-2; }
+  .destination-photo { @apply relative min-h-[17rem] sm:min-h-[23rem]; }
+  .destination-photo img, .journey-photo img, .spirit-photo img { @apply object-cover; }
+  .destination-photo .image-badge, .journey-photo .image-badge { @apply absolute left-4 top-4; }
+  .destination-details { @apply p-6 sm:p-9 xl:p-12; }
+  .destination-details h3 { @apply mt-2 text-4xl leading-none sm:text-[2.65rem]; }
+  .destination-details .description { @apply mt-5; }
+  .destination-details h4 { @apply mb-3 mt-6 text-sm tracking-wider text-maroon uppercase; }
+  .destination-highlights { @apply sm:grid-cols-2; }
+  .destination-highlights li span { @apply text-maroon; }
+  .best-time { @apply mt-6 grid gap-1 border-t border-line pt-4 text-sm; }
+  .best-time span { @apply text-xs text-muted uppercase; }
+
+  .patterned {
+    background-image: radial-gradient(circle, #d494372c .8px, transparent 1px),
+      radial-gradient(circle, #9e3b2719 .8px, transparent 1px);
+    background-position: 0 0, 16px 16px;
+    background-size: 32px 32px;
+  }
+  #journeys { @apply border-y border-line; }
+  .journey-grid { @apply grid gap-6 min-[601px]:grid-cols-2 min-[1051px]:grid-cols-3 xl:gap-8; }
+  .journey-card { @apply flex flex-col; }
+  .journey-photo { @apply relative isolate aspect-[1.7]; }
+  .journey-photo img { @apply -z-20; }
+  .journey-photo::after { content: ""; @apply absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-transparent to-black/10; }
+  .journey-meta { @apply absolute inset-x-4 bottom-3 flex flex-wrap justify-between gap-x-3 text-sm font-semibold text-white; }
+  .journey-copy { @apply grow p-6; }
+  .journey-copy h3 { @apply text-[1.7rem] leading-tight; }
+  .journey-copy p { @apply my-3 text-sm lg:text-[.95rem]; }
+  .journey-copy ul { @apply mt-4 border-t border-line pt-4; }
+  .journey-action { @apply flex justify-end border-t border-line px-6 py-4; }
+  .journey-action .button { @apply text-sm; }
+  .filter-summary { @apply mb-5 text-sm text-muted; }
+  .empty-state { @apply rounded-xl border border-line bg-surface p-5 text-muted; }
+
+  .estimator { @apply grid min-[950px]:grid-cols-[1.4fr_1fr]; }
+  .estimator-inputs, .estimate-result { @apply p-6 sm:p-9 xl:p-12; }
+  .estimator-inputs > .eyebrow { @apply inline-block rounded-full bg-gold/15 px-3.5 py-2 tracking-wide; }
+  .estimator h2 { @apply my-3 text-4xl leading-none xl:text-[2.65rem]; }
+  .range-heading { @apply mb-3 mt-7 flex flex-wrap items-center justify-between gap-2 text-sm font-bold; }
+  .range-heading span { @apply rounded-lg bg-maroon px-3 py-1.5 text-white; }
+  #nights { @apply w-full accent-maroon; }
+  .range-labels { @apply mt-1 flex justify-between text-xs text-muted; }
+  .traveler-grid { @apply mt-6 grid gap-3 xl:grid-cols-2; }
+  .traveler-counter { @apply flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-paper p-3 text-sm; }
+  .traveler-counter > div { @apply flex items-center gap-2; }
+  .traveler-counter button { @apply size-8 rounded-full border border-line bg-white font-bold hover:border-maroon disabled:opacity-40; }
+  .estimate-note { @apply mt-4 text-xs leading-relaxed text-muted; }
+  .estimate-note a, .guide-grid a { @apply font-semibold text-teal underline underline-offset-4; }
+  .estimate-result { @apply bg-ink text-white; }
+  .estimate-heading { @apply flex items-center justify-between gap-3 border-b border-white/20 pb-4; }
+  .estimate-heading .eyebrow, .spirit .eyebrow { @apply text-amber-light; }
+  .estimate-heading > span { @apply rounded-md bg-white/10 px-2.5 py-1 text-xs font-semibold; }
+  .estimate-result dl { @apply grid gap-4 pt-5 text-sm; }
+  .estimate-result dl > div { @apply flex items-baseline justify-between gap-2; }
+  .estimate-result dt, .estimate-result > p { @apply text-white/75; }
+  .estimate-result dd { @apply shrink-0 font-semibold; }
+  .estimate-result dl .estimate-total { @apply mt-3 flex-wrap border-t border-white/20 pt-4; }
+  .estimate-total dt { @apply uppercase; }
+  .estimate-total output { @apply font-serif text-4xl text-gold sm:text-5xl; }
+  .estimate-result > p { @apply mt-2 text-right text-xs; }
+
+  .spirit { @apply bg-maroon text-white; }
+  .spirit-grid { @apply grid items-center gap-8 min-[801px]:grid-cols-2 lg:gap-14; }
+  .spirit h2 { @apply mb-5; }
+  .spirit p:not(.eyebrow) { @apply mt-4 leading-relaxed text-white/90 sm:text-lg; }
+  .spirit-photo { @apply relative aspect-[1.5] overflow-hidden rounded-3xl border-2 border-gold/45; }
+  .guide-grid { @apply grid gap-5 md:grid-cols-3; }
+  .guide-grid article { @apply p-6; }
+  .guide-grid h3, .site-footer h2 { @apply text-2xl; }
+  .guide-grid p { @apply my-3 text-sm text-muted; }
+  .guide-grid a { @apply text-sm; }
+  .guide-tips { @apply mx-auto mt-14 max-w-3xl; }
+  .guide-tips h2 { @apply mb-5 text-4xl; }
+  .guide-tips details { @apply border-t border-line px-2 py-4 last:border-b; }
+  .guide-tips summary { @apply font-semibold text-ink hover:text-maroon; }
+  .guide-tips p { @apply mt-3 leading-relaxed text-muted; }
+  .site-footer .brand { @apply text-white; }
+  .site-footer .brand small { @apply text-amber-light; }
+  .site-footer h2 { @apply mb-4; }
+  .site-footer p, .site-footer li { @apply leading-relaxed text-white/75; }
+  .site-footer li { @apply mb-2; }
+  .site-footer a:hover { @apply text-amber-light; }
+  .site-footer input { @apply min-w-0 rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-white/65; }
+  .site-footer fieldset:disabled .button { @apply cursor-not-allowed opacity-75; }
+  .site-footer :focus-visible, .hero :focus-visible, .spirit :focus-visible { @apply outline-amber-light; }
+  .journey-finder :focus-visible { @apply outline-teal; }
+}
