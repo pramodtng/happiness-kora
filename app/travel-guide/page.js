@@ -8,7 +8,7 @@ export const metadata = {
 export default function TravelGuidePage() {
   return (
     <div>
-      <TravelGuide standalone />
+      <TravelGuide />
     </div>
   );
 }

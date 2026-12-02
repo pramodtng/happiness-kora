@@ -2,10 +2,10 @@ import { getCmsImages } from "./cms-image.mjs";
 
 export const destinationKeys = ["paro", "thimphu", "punakha", "bumthang", "phobjikha"];
 
-export function normalizeDestination(record, baseUrl) {
+export function normalizeDestination(record) {
   if (!record || typeof record.slug !== "string" || typeof record.name !== "string") return null;
 
-  const [cover, ...gallery] = getCmsImages(record.cover, baseUrl);
+  const [cover, ...gallery] = getCmsImages(record.cover);
 
   return {
     id: record.slug,
@@ -19,6 +19,6 @@ export function normalizeDestination(record, baseUrl) {
     coverUrl: cover?.src,
     coverSrcSet: cover?.srcSet,
     gallery,
-    alt: cover?.alt || record.imageAlt || "",
+    alt: cover?.alt || "",
   };
 }

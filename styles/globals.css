@@ -57,7 +57,6 @@
   .skip-link { @apply fixed left-4 top-4 z-20 -translate-y-[180%] rounded-lg bg-white px-4 py-2 focus:translate-y-0; }
   .button { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-maroon px-5 py-3 text-center font-semibold text-white shadow-md hover:bg-[#702017]; }
   .button span { @apply text-amber-light; }
-  .button-dark { @apply bg-ink hover:bg-[#303b46]; }
   .button-gold { @apply bg-gold text-ink hover:bg-amber-light; }
   .button-gold span { @apply text-ink; }
   .eyebrow { @apply text-xs font-bold tracking-[.22em] text-teal uppercase; }
@@ -186,7 +185,6 @@
   .journey-grid { @apply grid gap-6 min-[601px]:grid-cols-2 min-[1051px]:grid-cols-3 xl:gap-8; }
   .home-journeys { @apply bg-surface; }
   .journey-list { @apply divide-y divide-line border-y border-line; }
-  .filter-summary { @apply mb-5 text-sm text-muted; }
   .empty-state { @apply rounded-xl border border-line bg-surface p-5 text-muted; }
 
   .guide-grid a { @apply font-semibold text-teal underline underline-offset-4; }

@@ -47,21 +47,17 @@ Apply a request limit for public enquiry submissions at your deployment edge bef
 
 The homepage and `/destinations` read published Supabase destinations on each request. Staff manage destinations at `/admin/destinations`.
 
-To import existing Strapi content into a new Supabase environment, apply both destination migrations. With `STRAPI_URL`, `SUPABASE_URL`, and `SUPABASE_SECRET_KEY` configured, run `node --env-file=.env.local scripts/import-destinations.mjs --write` from `kora-frontend`. The import copies published destinations, gallery photos, and responsive variants. Existing Supabase entries with the same slug keep their edits. Run without `--write` to check the source first.
-
 Enter one highlight per line. The first uploaded photo is the cover. If there are no uploaded photos, the destination key selects a bundled fallback image.
 
 ## Curated tours and itineraries
 
 The homepage, `/tours`, itinerary detail pages, and the enquiry tour selector read published itineraries from Supabase on each request. Staff manage itineraries at `/admin/itineraries`.
 
-To import Strapi itineraries into a new Supabase environment, apply `supabase/migrations/20261202000700_create_itineraries.sql`, then run `node --env-file=.env.local scripts/import-itineraries.mjs --write` from `kora-frontend`. The import preserves existing tour slugs and legacy Strapi links and copies photos and responsive variants to Supabase Storage.
-
 Set the slug before the first save. It stays fixed after creation to preserve existing tour links. Enter one highlight per line. The admin editor accepts durations such as `7 Days / 6 Nights`, `7 Days`, or `6 Nights`. An empty duration leaves the tour out of duration-filtered results. Tours use the uploaded cover or the default mountain photo.
 
 ## Travel Guide
 
-The homepage guide preview and `/travel-guide` use local content from `data/travel-guide.json`.
+The `/travel-guide` page uses local content from `data/travel-guide.json`.
 
 ## Search and social previews
 
@@ -78,5 +74,3 @@ Use Node.js 22.13 or newer. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in
 The dashboard at `/admin` links to content management and the enquiry inbox. Apply the Supabase migrations in filename order when setting up a new environment. The content revisions migration is required by the destination and itinerary edit pages.
 
 Staff sign in with a password and a six-digit code from an authenticator app. On first sign-in, the portal guides staff through setup. Keep TOTP enrollment and verification enabled in Supabase Auth. Deploy the authenticator sign-in flow before applying `supabase/migrations/20261202000900_require_staff_mfa.sql`, which also requires verified MFA for staff database reads and writes and image uploads.
-
-The frontend and staff portal use Supabase at runtime. `STRAPI_URL` is only needed when using the optional import scripts against a legacy Strapi instance.

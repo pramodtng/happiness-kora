@@ -9,21 +9,16 @@ const styles = {
 
 export const itineraryCategories = Object.keys(styles);
 
-export const legacyDrukPath = {
-  slug: "druk-path",
-  title: "The Druk Path & Tiger’s Nest Kora",
-};
-
-export function normalizeItinerary(record, baseUrl) {
+export function normalizeItinerary(record) {
   if (!record || typeof record.title !== "string") return null;
-  const id = record.slug || (record.title === legacyDrukPath.title ? legacyDrukPath.slug : record.documentId);
+  const id = record.slug;
   if (typeof id !== "string" || !/^[a-zA-Z0-9_-]{1,100}$/.test(id)) return null;
 
   const duration = typeof record.duration === "string" ? record.duration.trim() : "";
   const legacyDays = Number(duration.match(/^(\d+)\s*days?\b/i)?.[1]);
   const legacyNights = Number(duration.match(/\b(\d+)\s*nights?\b/i)?.[1]);
   const days = legacyDays || (legacyNights > 0 ? legacyNights + 1 : null);
-  const [cover, ...gallery] = getCmsImages(record.image, baseUrl);
+  const [cover, ...gallery] = getCmsImages(record.image);
 
   return {
     id,

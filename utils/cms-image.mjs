@@ -1,7 +1,7 @@
-function imageUrl(path, baseUrl) {
+function imageUrl(path) {
   if (typeof path !== "string" || !path.trim()) return undefined;
   try {
-    const url = new URL(path, baseUrl);
+    const url = new URL(path);
     if (["https:", "http:"].includes(url.protocol) && !url.username && !url.password) {
       return url.href;
     }
@@ -10,13 +10,13 @@ function imageUrl(path, baseUrl) {
   }
 }
 
-export function getCmsImage(media, baseUrl) {
-  const src = imageUrl(media?.url, baseUrl);
+function getCmsImage(media) {
+  const src = imageUrl(media?.url);
   if (!src) return {};
 
   const candidates = new Map();
   for (const format of Object.values(media.formats ?? {})) {
-    const url = imageUrl(format?.url, baseUrl);
+    const url = imageUrl(format?.url);
     if (url && Number.isInteger(format.width) && format.width > 0) {
       candidates.set(format.width, url);
     }
@@ -32,10 +32,10 @@ export function getCmsImage(media, baseUrl) {
   return { src, srcSet };
 }
 
-export function getCmsImages(media, baseUrl) {
+export function getCmsImages(media) {
   const items = Array.isArray(media) ? media : [media];
   return items.flatMap((item) => {
-    const image = getCmsImage(item, baseUrl);
+    const image = getCmsImage(item);
     return image.src ? [{
       ...image,
       alt: item.alternativeText || "",

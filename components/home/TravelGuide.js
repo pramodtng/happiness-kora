@@ -19,36 +19,33 @@ function GuideResource({ resource }) {
   );
 }
 
-export function TravelGuide({ standalone = false }) {
+export function TravelGuide() {
   return (
     <>
-      {standalone && (
-        <PageIntro
-          title={guide.title}
-          label="Travel Guide"
-          description={guide.intro}
-          image="phobjikha"
-          imageAlt="Clouds gathering above Bhutan’s Phobjikha Valley"
-        >
-          {guide.tips.length > 0 && (
-            <a className="guide-jump" href="#planning-tips">
-              Before you travel <span aria-hidden="true">↓</span>
-            </a>
-          )}
-        </PageIntro>
-      )}
-      <section className={standalone ? "section guide-main" : "section patterned"} id="guide" aria-labelledby="guide-title">
+      <PageIntro
+        title={guide.title}
+        label="Travel Guide"
+        description={guide.intro}
+        image="phobjikha"
+        imageAlt="Clouds gathering above Bhutan’s Phobjikha Valley"
+      >
+        {guide.tips.length > 0 && (
+          <a className="guide-jump" href="#planning-tips">
+            Before you travel <span aria-hidden="true">↓</span>
+          </a>
+        )}
+      </PageIntro>
+      <section className="section guide-main" id="guide" aria-labelledby="guide-title">
         <div className="site-container">
-          <Reveal className={standalone ? "section-intro" : "section-intro centered"}>
-            {!standalone && <p className="eyebrow">Traveler Resources</p>}
-            <h2 id="guide-title">{standalone ? "Plan the essentials" : guide.title}</h2>
+          <Reveal className="section-intro">
+            <h2 id="guide-title">Plan the essentials</h2>
           </Reveal>
           {guide.resources.length > 0 && (
             <Reveal className="guide-grid">
               {guide.resources.map((resource) => <GuideResource key={resource.title} resource={resource} />)}
             </Reveal>
           )}
-          {standalone && guide.tips.length > 0 && (
+          {guide.tips.length > 0 && (
             <div className="guide-tips" aria-labelledby="planning-tips">
               <h2 id="planning-tips" tabIndex={-1}>Before you travel</h2>
               {guide.tips.map(({ title, description }) => (
@@ -60,11 +57,6 @@ export function TravelGuide({ standalone = false }) {
                   <p>{description}</p>
                 </details>
               ))}
-            </div>
-          )}
-          {!standalone && (
-            <div className="mt-8 text-center">
-              <Link className="button button-dark" href="/travel-guide">View the full travel guide <span aria-hidden="true">→</span></Link>
             </div>
           )}
         </div>
