@@ -1,0 +1,40 @@
+{
+  "title": "Bhutan Travel Guide",
+  "intro": "Find the official entry guidance and practical tips to plan your visit.",
+  "resources": [
+    {
+      "title": "Visas & Entry",
+      "description": "Check requirements for your passport before arranging travel.",
+      "linkLabel": "Official visa guidance",
+      "href": "https://bhutan.travel/visa"
+    },
+    {
+      "title": "Trip Costs",
+      "description": "Budget for accommodation, local transport, and the Sustainable Development Fee."
+    },
+    {
+      "title": "When to Visit",
+      "description": "Choose a valley to see when to visit for walks, cultural sites, or crane watching.",
+      "linkLabel": "Explore destinations",
+      "href": "/destinations"
+    }
+  ],
+  "tips": [
+    {
+      "title": "Before you book",
+      "description": "Check the official entry guidance for your passport. Review what your itinerary includes and budget separately for international flights."
+    },
+    {
+      "title": "What to pack",
+      "description": "Bring layers for cooler mornings, sturdy shoes for uneven paths, and clothing that covers your shoulders and knees for sacred sites."
+    },
+    {
+      "title": "Visiting temples and monasteries",
+      "description": "Check photography rules before entering. Follow posted signs and your guide’s advice about shoes, dress, and how to move around the site."
+    },
+    {
+      "title": "Planning high-altitude walks",
+      "description": "Allow time to acclimatize. Tell your guide early if you feel unwell and ask about a lower-altitude option if you are unsure about a route."
+    }
+  ]
+}

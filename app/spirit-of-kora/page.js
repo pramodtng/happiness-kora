@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Spirit } from "@/components/home/SpiritAndGuide";
+import { Spirit } from "@/components/home/Spirit";
 import { PageIntro } from "@/components/layout/PageIntro";
 
 export const metadata = {
@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function SpiritPage() {
   return (
-    <>
+    <div>
       <PageIntro
         title="The Spirit of Kora"
         label="Spirit of Kora"
@@ -25,6 +25,6 @@ export default function SpiritPage() {
           <Link className="button mt-6" href="/tours">Explore curated tours <span aria-hidden="true">→</span></Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }

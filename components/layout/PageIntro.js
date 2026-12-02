@@ -1,7 +1,7 @@
-import Image from "next/image";
+import { CmsImage } from "@/components/ui/CmsImage";
 import Link from "next/link";
 
-export function PageIntro({ title, label, description, image, imageAlt }) {
+export function PageIntro({ title, label, description, image, imageUrl, imageSrcSet, imageAlt, children }) {
   return (
     <section className="page-intro" aria-labelledby="page-title">
       <div className="site-container page-intro-grid">
@@ -13,9 +13,10 @@ export function PageIntro({ title, label, description, image, imageAlt }) {
           </nav>
           <h1 id="page-title">{title}</h1>
           <p>{description}</p>
+          {children}
         </div>
         <div className="page-intro-photo">
-          <Image src={`/images/${image}.webp`} alt={imageAlt} fill sizes="(max-width: 767px) 100vw, 50vw" preload />
+          <CmsImage src={imageUrl ?? `/images/${image}.webp`} srcSet={imageSrcSet} alt={imageAlt} fill sizes="(max-width: 767px) 100vw, 50vw" preload unoptimized={Boolean(imageUrl)} />
         </div>
       </div>
     </section>

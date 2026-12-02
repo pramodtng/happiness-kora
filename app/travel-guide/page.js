@@ -1,5 +1,4 @@
-import { TravelGuide } from "@/components/home/SpiritAndGuide";
-import { PageIntro } from "@/components/layout/PageIntro";
+import { TravelGuide } from "@/components/home/TravelGuide";
 
 export const metadata = {
   title: "Bhutan Travel Guide",
@@ -8,15 +7,8 @@ export const metadata = {
 
 export default function TravelGuidePage() {
   return (
-    <>
-      <PageIntro
-        title="Bhutan Travel Guide"
-        label="Travel Guide"
-        description="Find the official entry guidance and practical tips to plan your visit."
-        image="phobjikha"
-        imageAlt="Clouds gathering above Bhutan’s Phobjikha Valley"
-      />
+    <div>
       <TravelGuide standalone />
-    </>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Destinations } from "@/components/home/Destinations";
+import { DestinationSection } from "@/components/home/DestinationSection";
 import { PageIntro } from "@/components/layout/PageIntro";
 
 export const metadata = {
@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function DestinationsPage() {
   return (
-    <>
+    <div>
       <PageIntro
         title="Explore Bhutan’s Sacred Valleys"
         label="Destinations"
@@ -16,7 +16,7 @@ export default function DestinationsPage() {
         image="paro"
         imageAlt="Paro Taktsang monastery perched above a forested valley"
       />
-      <Destinations standalone />
-    </>
+      <DestinationSection standalone />
+    </div>
   );
 }

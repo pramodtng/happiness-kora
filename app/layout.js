@@ -1,7 +1,6 @@
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { TravelProvider } from "@/components/home/TravelProvider";
 import { ScrollProgress } from "@/components/ui/ScrollMotion";
 import "@/styles/globals.css";
 
@@ -33,16 +32,15 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${bodyFont.variable} ${displayFont.variable}`}
     >
       <body>
-        <TravelProvider>
-          <ScrollProgress />
-          <a className="skip-link" href="#main">Skip to content</a>
-          <SiteHeader />
-          <main id="main" tabIndex={-1}>{children}</main>
-          <SiteFooter />
-        </TravelProvider>
+        <ScrollProgress />
+        <a className="skip-link" href="#main">Skip to content</a>
+        <SiteHeader />
+        <main id="main" tabIndex={-1}>{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

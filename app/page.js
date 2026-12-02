@@ -1,18 +1,22 @@
+import { Suspense } from "react";
 import { Hero } from "@/components/home/Hero";
-import { Destinations } from "@/components/home/Destinations";
-import { Journeys } from "@/components/home/Journeys";
-import { TripEstimator } from "@/components/home/TripEstimator";
-import { Spirit, TravelGuide } from "@/components/home/SpiritAndGuide";
+import { FaqSection } from "@/components/home/FaqSection";
+import { DestinationSection } from "@/components/home/DestinationSection";
+import { JourneySection } from "@/components/home/JourneySection";
+import { BhutanExperiences } from "@/components/home/BhutanExperiences";
+import { Spirit } from "@/components/home/Spirit";
 
 export default function Home() {
   return (
-    <>
+    <div className="landing-page">
       <Hero />
-      <Destinations />
-      <Journeys />
-      <TripEstimator />
+      <DestinationSection />
+      <JourneySection />
+      <BhutanExperiences />
       <Spirit />
-      <TravelGuide />
-    </>
+      <Suspense fallback={null}>
+        <FaqSection />
+      </Suspense>
+    </div>
   );
 }

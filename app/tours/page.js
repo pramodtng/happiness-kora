@@ -1,14 +1,14 @@
-import { Journeys } from "@/components/home/Journeys";
+import { JourneySection } from "@/components/home/JourneySection";
 import { PageIntro } from "@/components/layout/PageIntro";
 
 export const metadata = {
   title: "Curated Tours",
-  description: "Compare Bhutan itineraries by journey style, duration, and difficulty.",
+  description: "Compare Bhutan itineraries by journey style and duration.",
 };
 
 export default function ToursPage() {
   return (
-    <>
+    <div>
       <PageIntro
         title="Curated Journeys & Sacred Koras"
         label="Curated Tours"
@@ -16,7 +16,7 @@ export default function ToursPage() {
         image="druk"
         imageAlt="A chorten and prayer flags on the Druk Path"
       />
-      <Journeys standalone />
-    </>
+      <JourneySection standalone />
+    </div>
   );
 }
