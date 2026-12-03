@@ -1,19 +1,18 @@
 import Image from "next/image";
-import Link from "next/link";
 import { Reveal } from "@/components/ui/ScrollMotion";
 
 const experiences = [
   {
-    title: "Make time for a tshechu",
-    description: "At these Buddhist festivals, communities gather for masked dances and religious ceremonies. Ask your guide which celebrations fall during your visit.",
+    title: "Watch the masked dances at a tshechu",
+    description: "Communities gather for masked dances and Buddhist ceremonies. Your guide can help you find a celebration during your visit.",
   },
   {
     title: "Spend a night in a village homestay",
     description: "Share a home-cooked meal and get to know your hosts. Depending on the season and the household, you might help pick vegetables or prepare dinner.",
   },
   {
-    title: "Try Bhutanese cooking",
-    description: "Try ema datshi, a dish of chillies and cheese, then ask your guide which local dishes are in season.",
+    title: "Taste ema datshi",
+    description: "Chillies and cheese are the heart of this Bhutanese dish. Ask your guide what else is in season.",
   },
 ];
 
@@ -21,14 +20,14 @@ export function BhutanExperiences() {
   return (
     <section className="section site-container" id="bhutan-experiences" aria-labelledby="bhutan-experiences-title">
       <div className="grid gap-5 lg:grid-cols-2 lg:gap-x-14">
-        <Reveal as="h2" onScreen id="bhutan-experiences-title" className="text-[clamp(2.4rem,4.3vw,3.5rem)] leading-[1.02] lg:col-start-2">How to spend your time in Bhutan</Reveal>
-        <Reveal as="figure" onScreen className="lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:self-center">
+        <Reveal as="h2" id="bhutan-experiences-title" className="section-heading lg:col-start-2">Spend time with the people who call Bhutan home</Reveal>
+        <Reveal as="figure" className="lg:col-start-1 lg:row-start-1 lg:row-span-2 lg:self-center">
           <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-surface">
-            <Image src="/images/punakha.webp" alt="Punakha Dzong beside the river" fill sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
+            <Image src="/images/thimphu.webp" alt="National Memorial Chorten in Thimphu" fill sizes="(max-width: 1023px) 100vw, 50vw" className="object-cover" />
           </div>
-          <figcaption className="mt-2 text-xs text-muted">Punakha Dzong, Punakha Valley</figcaption>
+          <figcaption className="mt-2 text-xs text-muted">National Memorial Chorten, Thimphu</figcaption>
         </Reveal>
-        <Reveal onScreen className="lg:col-start-2">
+        <Reveal className="lg:col-start-2">
           <ul className="divide-y divide-line border-y border-line">
             {experiences.map(({ title, description }) => (
               <li key={title} className="py-4">
@@ -37,9 +36,6 @@ export function BhutanExperiences() {
               </li>
             ))}
           </ul>
-          <Link className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-maroon underline decoration-line underline-offset-4 hover:decoration-maroon" href="/plan-your-kora">
-            Plan your Bhutan trip <span aria-hidden="true">→</span>
-          </Link>
         </Reveal>
       </div>
     </section>

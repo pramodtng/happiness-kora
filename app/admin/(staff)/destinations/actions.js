@@ -1,6 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { saveGallery } from "../save-gallery";
 import { getStaffClient } from "@/lib/supabase/staff";
 import { formatDestinationSlug } from "@/utils/destination-slug.mjs";
 import { destinationKeys } from "@/utils/destinations.mjs";
@@ -13,12 +14,6 @@ const requiredFields = [
   "highlights",
   "best_time",
 ];
-const imageTypes = {
-  "image/jpeg": "jpg",
-  "image/png": "png",
-  "image/webp": "webp",
-  "image/avif": "avif",
-};
 
 const uuidPattern = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
 
@@ -62,39 +57,12 @@ export async function saveDestination(mode, id, formData, revision) {
     fields.elevation = read("elevation");
     fields.published = formData.has("published");
 
-    const images = formData
-      .getAll("images")
-      .filter((file) => file instanceof File && file.size > 0);
-    if (
-      images.some((file) => !Object.hasOwn(imageTypes, file.type)) ||
-      images.reduce((size, file) => size + file.size, 0) > 5242880
-    ) {
-      return {
-        error: "Choose JPG, PNG, WebP, or AVIF images totalling up to 5 MB.",
-      };
-    }
-    if (images.length) {
-      const storage = supabase.storage.from("destination-images");
-      fields.cover = [];
-      for (const file of images) {
-        const path = `${crypto.randomUUID()}.${imageTypes[file.type]}`;
-        const { error } = await storage.upload(path, file, {
-          contentType: file.type,
-        });
-        if (error)
-          return {
-            error:
-              "An image could not be uploaded. Check the destination image bucket and try again.",
-          };
-        fields.cover.push({
-          url: storage.getPublicUrl(path).data.publicUrl,
-          alternativeText: fields.name,
-        });
-      }
-    } else if (formData.has("clear_gallery")) {
-      fields.cover = [];
-    }
-    // shortcut: retain uploaded files until Storage cleanup is introduced.
+    const gallery = await saveGallery({
+      supabase, table: "destinations", column: "cover", bucket: "destination-images",
+      id: mode === "edit" ? id : null, revision, title: fields.name, formData,
+    });
+    if (gallery.error) return gallery;
+    fields.cover = gallery.photos;
     query =
       mode === "add"
         ? destinations.insert(fields)

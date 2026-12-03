@@ -27,7 +27,11 @@ export default async function EnquiriesPage({ searchParams }) {
   if (!supabase) redirect("/admin/login");
 
   const { page: requestedPage, status: requestedStatus } = await searchParams;
-  const status = typeof requestedStatus === "string" && Object.hasOwn(filters, requestedStatus) ? requestedStatus : "all";
+  const status =
+    typeof requestedStatus === "string" &&
+    Object.hasOwn(filters, requestedStatus)
+      ? requestedStatus
+      : "all";
   const page =
     typeof requestedPage === "string" && /^[1-9]\d{0,7}$/.test(requestedPage)
       ? Number(requestedPage)
@@ -53,9 +57,17 @@ export default async function EnquiriesPage({ searchParams }) {
       <h1 id="enquiries-heading" className="text-4xl sm:text-5xl">
         Travel enquiries
       </h1>
-      <nav aria-label="Filter enquiries by status" className="mt-5 flex flex-wrap gap-2">
+      <nav
+        aria-label="Filter enquiries by status"
+        className="mt-5 flex flex-wrap gap-2"
+      >
         {Object.entries(filters).map(([value, label]) => (
-          <Link key={value} href={inboxHref(value)} aria-current={status === value ? "page" : undefined} className="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-semibold text-muted hover:text-ink aria-[current=page]:border-teal/30 aria-[current=page]:bg-teal/10 aria-[current=page]:text-teal">
+          <Link
+            key={value}
+            href={inboxHref(value)}
+            aria-current={status === value ? "page" : undefined}
+            className="rounded-lg border border-line bg-surface px-4 py-2 text-sm font-semibold text-muted hover:text-ink aria-[current=page]:border-teal/30 aria-[current=page]:bg-teal/10 aria-[current=page]:text-teal"
+          >
             {label}
           </Link>
         ))}
@@ -69,24 +81,14 @@ export default async function EnquiriesPage({ searchParams }) {
           aria-labelledby="enquiries-heading"
           tabIndex={0}
         >
-          <table className="admin-table min-w-[58rem]">
+          <table className="admin-table min-w-232">
             <thead>
               <tr>
-                <th scope="col">
-                  Traveller
-                </th>
-                <th scope="col">
-                  Requested tour
-                </th>
-                <th scope="col">
-                  Trip size
-                </th>
-                <th scope="col">
-                  Submitted
-                </th>
-                <th scope="col">
-                  Message
-                </th>
+                <th scope="col">Traveller</th>
+                <th scope="col">Requested tour</th>
+                <th scope="col">Trip size</th>
+                <th scope="col">Submitted</th>
+                <th scope="col">Message</th>
                 <th scope="col">Status</th>
               </tr>
             </thead>
@@ -94,7 +96,9 @@ export default async function EnquiriesPage({ searchParams }) {
               {enquiries.length === 0 && (
                 <tr>
                   <td colSpan={6} className="py-10 text-center text-muted">
-                    {page === 1 && status !== "all" ? "No enquiries match this filter." : "No enquiries on this page."}
+                    {page === 1 && status !== "all"
+                      ? "No enquiries match this filter."
+                      : "No enquiries on this page."}
                   </td>
                 </tr>
               )}
@@ -139,7 +143,14 @@ export default async function EnquiriesPage({ searchParams }) {
                       <span className="text-muted">No message</span>
                     )}
                   </td>
-                  <td><EnquiryStatusForm key={enquiry.status} id={enquiry.id} status={enquiry.status} name={enquiry.name} /></td>
+                  <td>
+                    <EnquiryStatusForm
+                      key={enquiry.status}
+                      id={enquiry.id}
+                      status={enquiry.status}
+                      name={enquiry.name}
+                    />
+                  </td>
                 </tr>
               ))}
             </tbody>

@@ -1,3 +1,4 @@
+import { filterContentList } from "../content-list-query.mjs";
 import { AdminLoadError } from "../AdminLoadError";
 import { redirect } from "next/navigation";
 import { getStaffClient } from "@/lib/supabase/staff";
@@ -9,9 +10,12 @@ export default async function AdminDestinationsPage({ searchParams }) {
   const { supabase } = await getStaffClient();
   if (!supabase) redirect("/admin/login");
 
-  const { data, error } = await supabase.from("destinations")
-    .select("id,name,slug,label,description,highlights,best_time,elevation,cover,published")
+  const params = await searchParams;
+  const query = supabase.from("destinations")
+    .select("id,name,slug,cover,published")
     .order("created_at").order("id");
+  const filters = filterContentList(query, "name", params);
+  const { data, error } = await query;
 
   if (error) console.error("Admin destinations load failed", { code: error.code });
   return error ? (
@@ -19,5 +23,5 @@ export default async function AdminDestinationsPage({ searchParams }) {
       <h1 className="text-4xl sm:text-5xl">Destinations</h1>
       <AdminLoadError message="Destinations could not be loaded." />
     </>
-  ) : <DestinationsTable destinations={data} saved={(await searchParams).saved === "1"} />;
+  ) : <DestinationsTable destinations={data.map(({ cover, ...destination }) => ({ ...destination, photoCount: cover.length }))} filters={filters} saved={params.saved === "1"} />;
 }

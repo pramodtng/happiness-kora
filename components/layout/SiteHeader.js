@@ -10,7 +10,19 @@ function Navigation({ pathname, onNavigate }) {
   return (
     <nav aria-label="Main navigation">
       {navigation.map(([label, href]) => (
-        <Link key={href} href={href} scroll={pathname === undefined} onNavigate={() => onNavigate(href)} aria-current={pathname === href ? "page" : pathname?.startsWith(`${href}/`) ? "location" : undefined}>
+        <Link
+          key={href}
+          href={href}
+          scroll={pathname === undefined}
+          onNavigate={() => onNavigate(href)}
+          aria-current={
+            pathname === href
+              ? "page"
+              : pathname?.startsWith(`${href}/`)
+                ? "location"
+                : undefined
+          }
+        >
           {label}
         </Link>
       ))}
@@ -58,7 +70,8 @@ export function SiteHeader() {
       id="top"
       onKeyDown={handleKeyDown}
       onBlur={(event) => {
-        if (menuOpen && !event.currentTarget.contains(event.relatedTarget)) closeMenu();
+        if (menuOpen && !event.currentTarget.contains(event.relatedTarget))
+          closeMenu();
       }}
     >
       <div className="site-container header-row">
@@ -72,18 +85,44 @@ export function SiteHeader() {
           aria-controls="header-navigation"
           onClick={() => setMenuOpen((open) => !open)}
         >
-          <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            <path d={menuOpen ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16"} />
+          <svg
+            aria-hidden="true"
+            className="size-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+          >
+            <path
+              d={menuOpen ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16"}
+            />
           </svg>
         </button>
-        <div id="header-navigation" className="header-navigation" data-open={menuOpen}>
+        <div
+          id="header-navigation"
+          className="header-navigation"
+          data-open={menuOpen}
+        >
           <Suspense fallback={<Navigation onNavigate={closeMenu} />}>
             <ActiveNavigation onNavigate={closeMenu} />
           </Suspense>
-          <Link className="button mt-3 xl:hidden" href="/plan-your-kora" onNavigate={closeMenu}>Plan Your Kora <span aria-hidden="true">↗</span></Link>
+          <Link
+            className="button header-kora mt-3 w-full min-[540px]:hidden"
+            href="/plan-your-kora"
+            onNavigate={closeMenu}
+          >
+            Plan Your Kora <span className="header-kora-arrow" aria-hidden="true">→</span>
+          </Link>
         </div>
         <div className="header-actions">
-          <Link className="button" href="/plan-your-kora" onNavigate={closeMenu}>Plan Your Kora <span aria-hidden="true">↗</span></Link>
+          <Link
+            className="button header-kora"
+            href="/plan-your-kora"
+            onNavigate={closeMenu}
+          >
+            Plan Your Kora <span className="header-kora-arrow" aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </header>

@@ -6,7 +6,7 @@ export const metadata = {
   description: "Explore Paro, Thimphu, Punakha, Bumthang, and Phobjikha with Happiness Kora.",
 };
 
-export default function DestinationsPage() {
+export default function DestinationsPage({ searchParams }) {
   return (
     <div>
       <PageIntro
@@ -16,7 +16,7 @@ export default function DestinationsPage() {
         image="paro"
         imageAlt="Paro Taktsang monastery perched above a forested valley"
       />
-      <DestinationSection standalone />
+      <DestinationSection standalone searchParams={searchParams} />
     </div>
   );
 }

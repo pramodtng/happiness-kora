@@ -3,24 +3,25 @@
 import { CmsImage } from "@/components/ui/CmsImage";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useLayoutEffect, useRef } from "react";
 import { Reveal } from "@/components/ui/ScrollMotion";
 import { journeyDurations, journeyStyles } from "@/data/travel";
 import { defaultFilters, filterJourneys } from "@/utils/travel.mjs";
+import { JourneyFinder } from "./JourneyFinder";
 
 const labels = Object.fromEntries(journeyStyles);
 
-function JourneyCard({ journey, standalone }) {
+function JourneyCard({ journey, standalone, filterQuery }) {
   const category = journey.category || labels[journey.style];
-  const facts = (
-    <div className="mt-2 flex flex-wrap items-baseline gap-y-1 text-xs font-semibold text-muted">
-      <span>{journey.duration || "Ask about duration"}</span>
-    </div>
+  const duration = journey.duration || "Ask about duration";
+  const itineraryLink = (
+    <Link className="editorial-link whitespace-nowrap" href={`/tours/${journey.id}${filterQuery ? `?${filterQuery}` : ""}`} aria-label={`View itinerary for ${journey.title}`}>
+      View itinerary <span aria-hidden="true">→</span>
+    </Link>
   );
 
   return (
-    <article className={standalone ? "panel flex flex-col" : "grid gap-3 py-5 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-x-6 sm:gap-y-1 lg:grid-cols-[16rem_minmax(0,1fr)_auto] lg:items-start lg:gap-x-8"}>
-      <div className={`relative overflow-hidden ${standalone ? "aspect-[1.7]" : "aspect-[1.7] rounded-lg sm:row-span-2 lg:row-span-1"}`}>
+    <article className={standalone ? "panel flex flex-col transition-colors hover:border-maroon/35" : "grid gap-3 py-5 sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-center sm:gap-x-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-x-8"}>
+      <div className={`relative aspect-[1.7] overflow-hidden ${standalone ? "" : "rounded-lg"}`}>
         <CmsImage
           className="object-cover"
           src={journey.imageUrl ?? `/images/${journey.image}.webp`}
@@ -32,14 +33,28 @@ function JourneyCard({ journey, standalone }) {
         />
       </div>
       <div className={standalone ? "grow p-6" : "min-w-0"}>
-        {category && <span className="mb-1 inline-block text-xs font-semibold text-teal">{category}</span>}
+        {standalone ? (
+          <>
+            <p className="mb-2 text-xs font-semibold tabular-nums text-maroon">{duration}</p>
+            {category && <span className="mb-1 inline-block text-xs font-semibold text-teal">{category}</span>}
+          </>
+        ) : (
+          <p className="mb-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-muted">
+            {category && <><span className="text-teal">{category}</span><span aria-hidden="true">·</span></>}
+            <span>{duration}</span>
+          </p>
+        )}
         <h3 className={`leading-tight ${standalone ? "text-[1.7rem]" : "text-[1.85rem]"}`}>{journey.title}</h3>
-        {facts}
-        <p className={`description text-sm lg:text-[.95rem] ${standalone ? "mt-3 line-clamp-3" : "mt-2 line-clamp-2"}`}>{journey.description}</p>
+        {standalone && journey.highlights.length > 0 ? (
+          <ul className="mt-4 space-y-2 text-sm text-muted">
+            {journey.highlights.slice(0, 3).map((highlight) => (
+              <li key={highlight} className="flex gap-2"><span aria-hidden="true" className="text-teal">✓</span>{highlight}</li>
+            ))}
+          </ul>
+        ) : <p className="description mt-2 line-clamp-2 text-sm lg:text-[.95rem]">{journey.description}</p>}
+        {!standalone && <div className="mt-1">{itineraryLink}</div>}
       </div>
-      <div className={standalone ? "px-6 pb-5" : "sm:col-start-2 lg:col-start-3 lg:row-start-1 lg:self-center"}>
-        <Link className="inline-flex min-h-11 items-center gap-2 whitespace-nowrap text-sm font-semibold text-maroon underline decoration-line underline-offset-4 hover:decoration-maroon" href={`/tours/${journey.id}`} aria-label={`View itinerary for ${journey.title}`}>View itinerary <span aria-hidden="true">→</span></Link>
-      </div>
+      {standalone && <div className="border-t border-line/70 px-6 py-2">{itineraryLink}</div>}
     </article>
   );
 }
@@ -51,13 +66,7 @@ export function Journeys({ journeys, standalone = false, unavailable = false }) 
     duration: journeyDurations.find(([value]) => value === searchParams.get("duration"))?.[0] ?? "",
   };
   const results = standalone ? filterJourneys(journeys, filters) : journeys.slice(0, 3);
-  const selectedLabels = [
-    labels[filters.style],
-    journeyDurations.find(([value]) => value === filters.duration)?.[1],
-  ].filter(Boolean);
-  const resultKey = results.map(({ id }) => id).join(",");
-  const previousResults = useRef(resultKey);
-  const resultsGrid = useRef(null);
+  const filterQuery = standalone ? new URLSearchParams(Object.entries(filters).filter(([, value]) => value)).toString() : "";
 
   function setFilters(nextFilters) {
     const url = new URL(window.location.href);
@@ -68,52 +77,46 @@ export function Journeys({ journeys, standalone = false, unavailable = false }) 
     window.history.replaceState(null, "", url);
   }
 
-  useLayoutEffect(() => {
-    if (previousResults.current === resultKey) return;
-    previousResults.current = resultKey;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const fade = resultsGrid.current?.animate?.([{ opacity: 0.9 }, { opacity: 1 }], {
-      duration: 160,
-      easing: "ease-out",
-    });
-    return () => fade?.cancel();
-  }, [resultKey]);
-
   return (
     <section className={standalone ? "section patterned" : "section home-journeys"} id="journeys" aria-labelledby="journeys-title" tabIndex={-1}>
       <div className="site-container">
-        <Reveal onScreen={!standalone} className="section-intro split-intro">
+        <Reveal className={standalone ? "section-intro split-intro" : "section-intro"}>
           <div>
             <p className="eyebrow red">{standalone ? "Handcrafted Itineraries" : "Curated tours"}</p>
             <h2 id="journeys-title">{standalone ? "Find an itinerary" : "Journeys through Bhutan"}</h2>
           </div>
-          <p>{standalone ? "Filter by journey style, then open an itinerary to see the trip details." : "Compare monastery walks, valley stays, and high-altitude treks at a glance."}</p>
+          <p className={standalone ? undefined : "mt-3 max-w-[48ch] text-pretty sm:text-base"}>
+            {standalone ? "Filter by journey style and duration, then open an itinerary to see the trip details." : "Choose a journey style and duration to find a tour that fits your plans."}
+          </p>
         </Reveal>
-        {standalone && <div className="pills" role="group" aria-label="Filter journeys by style">
-          <button className="pill" type="button" aria-pressed={selectedLabels.length === 0} onClick={() => setFilters(defaultFilters)}>All Journeys ({journeys.length})</button>
-          {journeyStyles.map(([style, label]) => (
-            <button key={style} className="pill" type="button" aria-pressed={filters.style === style} onClick={() => setFilters({ style })}>{label}</button>
-          ))}
-        </div>}
-        {standalone && selectedLabels.length > 0 && (
-          <div className="mb-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm text-muted">
-            <p role="status">{selectedLabels.join(" · ")}</p>
-            <button className="min-h-11 font-semibold text-maroon underline underline-offset-4" type="button" onClick={() => setFilters(defaultFilters)}>
-              Clear filters
-            </button>
+        {!standalone && results.length > 0 && <JourneyFinder />}
+        {standalone && (
+          <div className="mb-6 flex flex-wrap items-end gap-x-5 gap-y-3">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter journeys by style">
+              <button className="pill" type="button" aria-pressed={!filters.style} onClick={() => setFilters({ style: "" })}>All styles</button>
+              {journeyStyles.map(([style, label]) => (
+                <button key={style} className="pill" type="button" aria-pressed={filters.style === style} onClick={() => setFilters({ style })}>{label}</button>
+              ))}
+            </div>
+            <label className="grid gap-1 text-xs font-semibold text-muted">
+              Duration
+              <select value={filters.duration} onChange={(event) => setFilters({ duration: event.target.value })} className="min-h-11 rounded-xl border border-line bg-surface px-3 text-sm text-ink">
+                <option value="">Any duration</option>
+                {journeyDurations.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+              </select>
+            </label>
+            {filterQuery && <button className="min-h-11 text-sm font-semibold text-maroon underline underline-offset-4" type="button" onClick={() => setFilters(defaultFilters)}>Clear filters</button>}
           </div>
         )}
         {results.length ? (
-          <div className={standalone ? "journey-grid" : "journey-list"} ref={resultsGrid}>
+          <div className={standalone ? "journey-grid" : "journey-list"}>
             {results.map((journey) => (
-              <JourneyCard key={journey.id} journey={journey} standalone={standalone} />
+              <JourneyCard key={journey.id} journey={journey} standalone={standalone} filterQuery={filterQuery} />
             ))}
           </div>
         ) : (
           <p className="empty-state">{unavailable ? "Curated tours are temporarily unavailable. Please check back soon." : journeys.length ? "No tours match these filters. Clear them to see all journeys." : "New itineraries are coming soon."}</p>
         )}
-        {!standalone && results.length > 0 && <Link className="button mt-6" href="/tours">Browse all tours <span aria-hidden="true">→</span></Link>}
       </div>
     </section>
   );

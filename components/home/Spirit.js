@@ -6,7 +6,7 @@ export function Spirit({ standalone = false }) {
   return (
       <section className="section spirit" id="spirit" aria-labelledby="spirit-title">
         <div className="site-container spirit-grid">
-          <Reveal onScreen={!standalone}>
+          <Reveal>
             <p className="eyebrow">Our Philosophy &amp; Heritage</p>
             {standalone ? (
               <>
@@ -22,10 +22,10 @@ export function Spirit({ standalone = false }) {
               </>
             )}
           </Reveal>
-          <Reveal onScreen={!standalone} className="spirit-photo">
+          <Reveal className="spirit-photo">
             <Image
-              src={standalone ? "/images/druk.webp" : "/images/thimphu.webp"}
-              alt={standalone ? "A chorten and prayer flags on the Druk Path" : "National Memorial Chorten in Thimphu"}
+              src="/images/druk.webp"
+              alt="A chorten and prayer flags on the Druk Path"
               fill sizes="(max-width: 800px) 100vw, 50vw"
             />
           </Reveal>

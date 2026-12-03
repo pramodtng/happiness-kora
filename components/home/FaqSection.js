@@ -7,8 +7,8 @@ export async function FaqSection() {
 
   return (
     <section className="section site-container" id="faq" aria-labelledby="faq-title">
-      <Reveal as="h2" onScreen id="faq-title" className="mb-5 text-4xl sm:text-5xl">Frequently asked questions</Reveal>
-      <Reveal onScreen className="faq-accordion divide-y divide-line border-y border-line">
+      <Reveal as="h2" id="faq-title" className="section-heading mb-7 sm:mb-9">Frequently asked questions</Reveal>
+      <Reveal className="faq-accordion divide-y divide-line/70 border-y border-line/70">
         {faqs.map(({ id, question, answer }) => (
           <details key={id}>
             <summary>

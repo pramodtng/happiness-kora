@@ -10,9 +10,9 @@ export default function Home() {
   return (
     <div className="landing-page">
       <Hero />
-      <DestinationSection />
-      <JourneySection />
       <BhutanExperiences />
+      <JourneySection />
+      <DestinationSection />
       <Spirit />
       <Suspense fallback={null}>
         <FaqSection />

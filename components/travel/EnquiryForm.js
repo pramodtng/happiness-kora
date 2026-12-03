@@ -39,6 +39,8 @@ export function EnquiryForm({ journeys, attemptId }) {
 function TripForm({ initialFields, journeys, attemptId }) {
   const [fields, setFields] = useState(initialFields);
   const [state, action, pending] = useActionState(submitEnquiry.bind(null, attemptId), {});
+  const selectedTour = journeys.find(({ id }) => id === fields.tour);
+  const suggestedNights = estimateNights(selectedTour);
 
   function update({ target: { name, value } }) {
     setFields((current) => ({ ...current, [name]: value }));
@@ -55,6 +57,13 @@ function TripForm({ initialFields, journeys, attemptId }) {
           </div>
         ) : (
           <form action={action} className="mt-6" aria-busy={pending}>
+            {selectedTour && (
+              <div className="mb-6 rounded-xl border border-line bg-paper px-4 py-3">
+                <p className="text-xs font-semibold text-teal">Selected tour</p>
+                <p className="mt-1 font-semibold text-ink">{selectedTour.title}</p>
+                {suggestedNights !== undefined && <p className="mt-1 text-sm text-muted">Suggested stay: {suggestedNights} nights</p>}
+              </div>
+            )}
             <fieldset disabled={pending} className="grid min-w-0 gap-7 disabled:opacity-70">
               <fieldset className="grid min-w-0 gap-4">
                 <legend className="mb-3 font-serif text-2xl font-semibold">Trip details</legend>

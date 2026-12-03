@@ -13,5 +13,7 @@ export const journeyStyles = [
 ];
 
 export const journeyDurations = [
-  ["short", "Up to 7 days"], ["medium", "8–10 days"], ["long", "11+ days"],
+  ["short", "Up to 7 days"],
+  ["medium", "8–10 days"],
+  ["long", "11+ days"],
 ];

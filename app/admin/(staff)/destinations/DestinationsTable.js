@@ -3,11 +3,13 @@
 import { FiPlus } from "react-icons/fi";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { contentListHref } from "../content-list-query.mjs";
+import { ContentListFilters } from "../ContentListFilters";
 import { ContentDialog } from "../ContentDialog";
 import { TableActionIcon } from "../TableActionIcon";
 import { saveDestination } from "./actions";
 
-export function DestinationsTable({ destinations, saved }) {
+export function DestinationsTable({ destinations, saved, filters }) {
   const [dialog, setDialog] = useState(null);
   const [status, setStatus] = useState(saved ? "Destination saved." : "");
   const addButton = useRef(null);
@@ -24,12 +26,13 @@ export function DestinationsTable({ destinations, saved }) {
         </h1>
         <Link
           ref={addButton}
-          href="/admin/destinations/new"
+          href={contentListHref("/admin/destinations/new", filters)}
           className="button text-sm"
         >
           <FiPlus aria-hidden="true" size={16} />Add destination
         </Link>
       </div>
+      <ContentListFilters key={JSON.stringify(filters)} href="/admin/destinations" {...filters} />
       <p
         role="status"
         className={status ? "mt-3 text-sm text-teal" : "sr-only"}
@@ -60,7 +63,7 @@ export function DestinationsTable({ destinations, saved }) {
             {destinations.length === 0 && (
               <tr>
                 <td colSpan={4} className="py-10 text-center text-muted">
-                  No destinations yet.
+                  {filters.search || filters.publication ? "No destinations match these filters." : "No destinations yet."}
                 </td>
               </tr>
             )}
@@ -75,7 +78,7 @@ export function DestinationsTable({ destinations, saved }) {
                     {destination.slug}
                   </span>
                 </th>
-                <td>{destination.cover.length}</td>
+                <td>{destination.photoCount}</td>
                 <td>
                   <span
                     className="admin-table-status" data-published={destination.published}
@@ -86,7 +89,7 @@ export function DestinationsTable({ destinations, saved }) {
                 <td>
                   <div className="flex justify-end gap-2">
                     <Link
-                      href={`/admin/destinations/${destination.id}/edit`}
+                      href={contentListHref(`/admin/destinations/${destination.id}/edit`, filters)}
                       className="admin-table-action" data-action="edit" title="Edit"
                       aria-label={`Edit ${destination.name}`}
                     >

@@ -4,32 +4,34 @@ import { Brand } from "./Brand";
 export function SiteFooter() {
   return (
     <footer className="site-footer border-t border-gold bg-ink text-white">
-      <div className="site-container pb-6 pt-9 sm:pb-8 sm:pt-12 lg:pt-14">
+      <div className="site-container py-8 sm:py-10 lg:pt-12">
+        <section className="footer-cta" aria-labelledby="footer-enquiry-title">
+          <div>
+            <h2 id="footer-enquiry-title">Ready to plan your trip?</h2>
+            <p>Tell us where you’d like to go and what you want to experience in Bhutan.</p>
+          </div>
+          <Link className="button button-gold shrink-0 justify-self-start sm:justify-self-end" href="/plan-your-kora">Start an enquiry <span aria-hidden="true">↗</span></Link>
+        </section>
         <div className="footer-grid">
           <div className="footer-brand">
             <Brand footer />
             <p className="mt-5">Cultural pilgrimages, sacred monastery koras, and Himalayan treks from Thimphu, Bhutan.</p>
           </div>
-          <div>
-            <h2>Sacred Journeys</h2>
+          <nav aria-labelledby="footer-journeys-title">
+            <h2 id="footer-journeys-title">Sacred Journeys</h2>
             <ul>
               <li><Link href="/destinations">Bhutan’s Sacred Valleys</Link></li>
               <li><Link href="/tours">Curated Tours &amp; Treks</Link></li>
               <li><Link href="/spirit-of-kora">Spirit of Kora</Link></li>
             </ul>
-          </div>
-          <div>
-            <h2>Traveler Resources</h2>
+          </nav>
+          <nav aria-labelledby="footer-resources-title">
+            <h2 id="footer-resources-title">Traveler Resources</h2>
             <ul>
               <li><a href="https://bhutan.travel/visa" target="_blank" rel="noopener noreferrer">Visa &amp; Entry Requirements</a></li>
               <li><Link href="/travel-guide">Bhutan Travel Guide</Link></li>
             </ul>
-          </div>
-          <div className="footer-cta">
-            <h2>Ready to plan your trip?</h2>
-            <p>Tell us where you’d like to go and what you want to experience in Bhutan.</p>
-            <Link className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-amber-light underline decoration-white/30 underline-offset-4 hover:decoration-amber-light" href="/plan-your-kora">Start an enquiry <span aria-hidden="true">↗</span></Link>
-          </div>
+          </nav>
         </div>
         <div className="mt-8 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-white/15 pt-5 text-sm sm:mt-10 lg:mt-12">
           <p>© 2026 Happiness Kora. Thimphu, Bhutan.</p>

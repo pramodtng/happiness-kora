@@ -1,7 +1,11 @@
 import Link from "next/link";
 
 export function BrandMark() {
-  return <span className="brand-mark" aria-hidden="true"><span>◇</span></span>;
+  return (
+    <span className="brand-mark" aria-hidden="true">
+      <span>◇</span>
+    </span>
+  );
 }
 
 export function Brand({ footer = false, onNavigate }) {
@@ -15,4 +19,3 @@ export function Brand({ footer = false, onNavigate }) {
     </Link>
   );
 }
-

@@ -9,7 +9,8 @@ export default async function SlidesPage() {
   const { supabase } = await getStaffClient();
   if (!supabase) redirect("/admin/login");
 
-  const { data: slides, error } = await supabase.from("slides")
+  const { data: slides, error } = await supabase
+    .from("slides")
     .select("id, image_url, caption, position, published")
     .order("position")
     .order("created_at")

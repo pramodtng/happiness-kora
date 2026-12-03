@@ -30,14 +30,14 @@ export function JourneyFinder() {
 
   return (
     <form
-      className="journey-finder"
+      className="mb-6 grid grid-cols-2 items-end gap-3 text-ink sm:mb-8 sm:grid-cols-[minmax(0,16rem)_minmax(0,12rem)_auto] sm:justify-start"
       aria-label="Find a Bhutan tour"
       onSubmit={findJourneys}
     >
       {fields.map(({ name, label, options }) => (
-        <label key={name} className="finder-field">
+        <label key={name} className="grid min-w-0 gap-1.5 text-sm font-semibold">
           <span>{label}</span>
-          <select name={name}>
+          <select name={name} className="h-11 w-full min-w-0 rounded-md border border-line bg-surface px-2 font-normal focus-visible:outline-teal sm:px-3">
             {options.map(([value, caption]) => (
               <option key={value} value={value}>
                 {caption}
@@ -46,8 +46,8 @@ export function JourneyFinder() {
           </select>
         </label>
       ))}
-      <button className="button" type="submit">
-        Find Your Kora <span aria-hidden="true">→</span>
+      <button className="button col-span-2 rounded-md py-2 text-sm shadow-none sm:col-span-1" type="submit">
+        Find tours <span aria-hidden="true">→</span>
       </button>
     </form>
   );

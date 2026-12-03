@@ -3,12 +3,13 @@ import { LoadingIndicator } from "@/components/ui/LoadingIndicator";
 import { getDestinations } from "@/lib/destinations";
 import { Destinations } from "./Destinations";
 
-async function PublishedDestinations({ standalone }) {
-  const result = await getDestinations();
-  return <Destinations standalone={standalone} {...result} />;
+async function PublishedDestinations({ standalone, searchParams }) {
+  const [result, params] = await Promise.all([getDestinations(), searchParams]);
+  const initialValley = typeof params?.valley === "string" ? params.valley : undefined;
+  return <Destinations key={initialValley} standalone={standalone} initialValley={initialValley} {...result} />;
 }
 
-export function DestinationSection({ standalone = false }) {
+export function DestinationSection({ standalone = false, searchParams }) {
   return (
     <Suspense
       fallback={
@@ -20,7 +21,7 @@ export function DestinationSection({ standalone = false }) {
         </div>
       }
     >
-      <PublishedDestinations standalone={standalone} />
+      <PublishedDestinations standalone={standalone} searchParams={searchParams} />
     </Suspense>
   );
 }

@@ -10,10 +10,11 @@ export function Destinations({
   destinations,
   standalone = false,
   unavailable = false,
+  initialValley,
 }) {
   const [selection, setSelection] = useState(null);
   const destination =
-    destinations.find(({ id }) => id === (selection ?? "phobjikha")) ??
+    destinations.find(({ id }) => id === (selection ?? initialValley ?? "phobjikha")) ??
     destinations[0];
 
   return (
@@ -27,13 +28,14 @@ export function Destinations({
       aria-labelledby="destinations-title"
     >
       <Reveal
-        onScreen={!standalone}
-        className={standalone ? "section-intro centered" : "section-intro"}
+        className={standalone ? "section-intro centered" : "section-intro split-intro"}
       >
-        <p className="eyebrow">Sacred Valleys &amp; Dzongs</p>
-        <h2 id="destinations-title">
-          {standalone ? "Choose a valley to explore" : "Start with a valley"}
-        </h2>
+        <div>
+          <p className="eyebrow">Sacred Valleys &amp; Dzongs</p>
+          <h2 id="destinations-title">
+            {standalone ? "Choose a valley to explore" : "Start with a valley"}
+          </h2>
+        </div>
         <p>
           {standalone
             ? "Compare places to visit, things to do, and the best time to go."
@@ -60,7 +62,6 @@ export function Destinations({
             ))}
           </div>
           <Reveal
-            onScreen={!standalone}
             as="article"
             className={
               standalone ? "panel destination-card" : "destination-card"
@@ -83,55 +84,51 @@ export function Destinations({
                 sizes="(max-width: 800px) 100vw, 50vw"
                 unoptimized={Boolean(destination.coverUrl)}
               />
-              {destination.elevation && (
+              {standalone && destination.elevation && (
                 <span className="image-badge">
                   Elevation: {destination.elevation}
                 </span>
               )}
             </div>
             <div className="destination-details">
-              <div
-                key={destination.id}
-                className={selection ? "destination-enter" : undefined}
+              <p className="eyebrow">{destination.label}</p>
+              <h3>{destination.name}</h3>
+              <p
+                className={
+                  standalone ? "description" : "description line-clamp-3"
+                }
               >
-                <p className="eyebrow">{destination.label}</p>
-                <h3>{destination.name}</h3>
-                <p
-                  className={
-                    standalone ? "description" : "description line-clamp-3"
-                  }
-                >
-                  {destination.description}
-                </p>
-                {standalone && (
-                  <>
-                    <h4>Sacred Highlights</h4>
-                    <ul className="highlights destination-highlights">
-                      {destination.highlights.map((highlight) => (
-                        <li key={highlight}>
-                          <span aria-hidden="true">✧</span>
-                          {highlight}
-                        </li>
-                      ))}
-                    </ul>
-                  </>
-                )}
-                <div className="best-time">
-                  <span>Best time to visit</span>
-                  <strong>{destination.bestTime}</strong>
+                {destination.description}
+              </p>
+              {standalone && (
+                <>
+                  <h4>Sacred Highlights</h4>
+                  <ul className="highlights destination-highlights">
+                    {destination.highlights.map((highlight) => (
+                      <li key={highlight}>
+                        <span aria-hidden="true">✧</span>
+                        {highlight}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <dl className="destination-facts">
+                <div>
+                  <dt>Best time to visit</dt>
+                  <dd>{destination.bestTime}</dd>
                 </div>
-                {!standalone && (
-                  <Link
-                    className="mt-3 inline-flex min-h-11 items-center font-semibold text-maroon underline underline-offset-4"
-                    href="/destinations"
-                  >
-                    Explore all valleys{" "}
-                    <span aria-hidden="true" className="ml-2">
-                      →
-                    </span>
-                  </Link>
-                )}
-              </div>
+                {!standalone && destination.elevation && <div><dt>Elevation</dt><dd>{destination.elevation}</dd></div>}
+              </dl>
+              {!standalone && (
+                <Link
+                  className="editorial-link mt-3"
+                  href={`/destinations?valley=${encodeURIComponent(destination.id)}#destinations`}
+                >
+                  <span>Explore {destination.name}</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              )}
             </div>
           </Reveal>
           {standalone && <PhotoGallery photos={destination.gallery} />}
