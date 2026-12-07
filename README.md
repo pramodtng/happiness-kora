@@ -74,3 +74,14 @@ Use Node.js 22.13 or newer. Set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` in
 The dashboard at `/admin` links to content management and the enquiry inbox. Apply the Supabase migrations in filename order when setting up a new environment. The content revisions migration is required by the destination and itinerary edit pages.
 
 Staff sign in with a password and a six-digit code from an authenticator app. On first sign-in, the portal guides staff through setup. Keep TOTP enrollment and verification enabled in Supabase Auth. Deploy the authenticator sign-in flow before applying `supabase/migrations/20261202000900_require_staff_mfa.sql`, which also requires verified MFA for staff database reads and writes and image uploads.
+
+### User settings
+
+An existing staff account with verified MFA can manage users when a Supabase
+project administrator sets `app_metadata.manage_users` to the boolean `true`
+on that account. Use the Auth Admin API and preserve `app_metadata.role` as
+`staff`. The portal uses the existing server-only `SUPABASE_SECRET_KEY`.
+
+User Settings can create a confirmed Auth account and grant the staff role from
+an existing account’s row. These are separate actions. Newly created staff
+still need to complete MFA, and staff access alone cannot manage other users.

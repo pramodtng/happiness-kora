@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { BrandMark } from "@/components/layout/Brand";
 import { LoadingIndicator } from "@/components/ui/LoadingIndicator";
 import { getStaffClient } from "@/lib/supabase/staff";
+import { canManageUsers } from "@/lib/supabase/config";
 import { signOut } from "../actions";
 import { StaffNav } from "./StaffNav";
 
@@ -21,7 +22,7 @@ async function StaffShell({ children }) {
             <p className="text-sm text-muted">Staff portal</p>
           </div>
         </div>
-        <StaffNav />
+        <StaffNav showUserSettings={canManageUsers(user)} />
       </aside>
       <div className="min-w-0">
         <header

@@ -10,6 +10,7 @@ import {
   FiImage,
   FiInbox,
   FiMapPin,
+  FiUsers,
 } from "react-icons/fi";
 
 const links = [
@@ -19,18 +20,20 @@ const links = [
   ["/admin/destinations", "Destinations", FiMapPin],
   ["/admin/itineraries", "Itineraries", FiCompass],
   ["/admin/enquiries", "Travel enquiries", FiInbox],
-  ["/", "View website", FiExternalLink],
 ];
 
-export function StaffNav() {
+export function StaffNav({ showUserSettings }) {
   const pathname = usePathname();
+  const visibleLinks = [...links];
+  if (showUserSettings) visibleLinks.push(["/admin/users", "User settings", FiUsers]);
+  visibleLinks.push(["/", "View website", FiExternalLink]);
 
   return (
     <nav
       aria-label="Staff navigation"
       className="mt-4 flex flex-wrap gap-2 text-sm font-semibold lg:mt-8 lg:flex-col"
     >
-      {links.map(([href, label, Icon]) => {
+      {visibleLinks.map(([href, label, Icon]) => {
         const isPage = pathname === href;
         const isSection =
           href.startsWith("/admin/") && pathname.startsWith(`${href}/`);
