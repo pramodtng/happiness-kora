@@ -90,45 +90,54 @@ export function Destinations({
                 </span>
               )}
             </div>
-            <div className="destination-details">
-              <p className="eyebrow">{destination.label}</p>
-              <h3>{destination.name}</h3>
-              <p
-                className={
-                  standalone ? "description" : "description line-clamp-3"
-                }
-              >
-                {destination.description}
-              </p>
-              {standalone && (
-                <>
-                  <h4>Sacred Highlights</h4>
-                  <ul className="highlights destination-highlights">
-                    {destination.highlights.map((highlight) => (
-                      <li key={highlight}>
-                        <span aria-hidden="true">✧</span>
-                        {highlight}
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              <dl className="destination-facts">
-                <div>
-                  <dt>Best time to visit</dt>
-                  <dd>{destination.bestTime}</dd>
-                </div>
-                {!standalone && destination.elevation && <div><dt>Elevation</dt><dd>{destination.elevation}</dd></div>}
-              </dl>
-              {!standalone && (
-                <Link
-                  className="editorial-link mt-3"
-                  href={`/destinations?valley=${encodeURIComponent(destination.id)}#destinations`}
+            {/* Stack the details so the longest valley sets the height at each width. */}
+            <div className="grid min-w-0">
+              {(standalone ? destinations : [destination]).map((valley) => (
+                <div
+                  key={valley.id}
+                  className={`destination-details col-start-1 row-start-1 ${valley.id === destination.id ? "" : "invisible"}`}
+                  aria-hidden={valley.id !== destination.id || undefined}
                 >
-                  <span>Explore {destination.name}</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-              )}
+                  <p className="eyebrow">{valley.label}</p>
+                  <h3>{valley.name}</h3>
+                  <p
+                    className={
+                      standalone ? "description" : "description line-clamp-3"
+                    }
+                  >
+                    {valley.description}
+                  </p>
+                  {standalone && (
+                    <>
+                      <h4>Sacred Highlights</h4>
+                      <ul className="highlights destination-highlights">
+                        {valley.highlights.map((highlight) => (
+                          <li key={highlight}>
+                            <span aria-hidden="true">✧</span>
+                            {highlight}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                  <dl className="destination-facts">
+                    <div>
+                      <dt>Best time to visit</dt>
+                      <dd>{valley.bestTime}</dd>
+                    </div>
+                    {!standalone && valley.elevation && <div><dt>Elevation</dt><dd>{valley.elevation}</dd></div>}
+                  </dl>
+                  {!standalone && (
+                    <Link
+                      className="editorial-link mt-3"
+                      href={`/destinations?valley=${encodeURIComponent(valley.id)}#destinations`}
+                    >
+                      <span>Explore {valley.name}</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
+                </div>
+              ))}
             </div>
           </Reveal>
           {standalone && <PhotoGallery photos={destination.gallery} />}

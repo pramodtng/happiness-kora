@@ -134,6 +134,7 @@
   .page-intro-photo { @apply relative h-48 overflow-hidden rounded-2xl border border-ink/10 bg-paper sm:h-56 md:h-72 lg:h-80; }
   .page-intro-photo img { @apply object-cover; }
   .page-intro + .section { @apply pt-12 sm:pt-16; }
+  .page-intro + .spirit { @apply pb-12 sm:pb-16; }
 
   .landing-page > .section { @apply py-11 sm:py-15 lg:py-18; }
   .landing-page .section-intro { @apply mb-8 lg:mb-11; }

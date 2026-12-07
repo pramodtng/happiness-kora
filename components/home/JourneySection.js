@@ -5,16 +5,27 @@ import { Journeys } from "./Journeys";
 
 async function PublishedJourneys({ standalone }) {
   const { itineraries, unavailable } = await getItineraries();
-  return <Journeys standalone={standalone} journeys={itineraries} unavailable={unavailable} />;
+  return (
+    <Journeys
+      standalone={standalone}
+      journeys={itineraries}
+      unavailable={unavailable}
+    />
+  );
 }
 
 export function JourneySection({ standalone = false }) {
   return (
-    <Suspense fallback={
-      <div id="journeys" className="section site-container grid min-h-[28rem] place-items-center">
-        <LoadingIndicator label="Loading curated tours…" />
-      </div>
-    }>
+    <Suspense
+      fallback={
+        <div
+          id="journeys"
+          className="section site-container grid min-h-112 place-items-center"
+        >
+          <LoadingIndicator label="Loading curated tours…" />
+        </div>
+      }
+    >
       <PublishedJourneys standalone={standalone} />
     </Suspense>
   );
