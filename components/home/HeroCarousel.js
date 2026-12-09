@@ -7,7 +7,7 @@ import { HeroParallax } from "@/components/ui/ScrollMotion";
 
 const fallbackSlide = {
   id: "punakha",
-  src: "/punakha.jpg",
+  src: "/images/punakha-hero.webp",
   caption: "Punakha Dzong, Bhutan",
   alt: "Punakha Dzong beside the river",
 };

@@ -22,12 +22,14 @@ export async function saveDestination(mode, id, formData, revision) {
   if (staffError) return { error: staffError };
   if (
     !["add", "edit", "delete"].includes(mode) ||
-    (mode !== "add" &&
-      (typeof id !== "string" || !uuidPattern.test(id)))
+    (mode !== "add" && (typeof id !== "string" || !uuidPattern.test(id)))
   ) {
     return { error: "Select a valid destination." };
   }
-  if (mode === "edit" && (typeof revision !== "string" || !uuidPattern.test(revision))) {
+  if (
+    mode === "edit" &&
+    (typeof revision !== "string" || !uuidPattern.test(revision))
+  ) {
     return { error: "Reload this destination before saving." };
   }
 
@@ -58,8 +60,14 @@ export async function saveDestination(mode, id, formData, revision) {
     fields.published = formData.has("published");
 
     const gallery = await saveGallery({
-      supabase, table: "destinations", column: "cover", bucket: "destination-images",
-      id: mode === "edit" ? id : null, revision, title: fields.name, formData,
+      supabase,
+      table: "destinations",
+      column: "cover",
+      bucket: "destination-images",
+      id: mode === "edit" ? id : null,
+      revision,
+      title: fields.name,
+      formData,
     });
     if (gallery.error) return gallery;
     fields.cover = gallery.photos;
@@ -70,8 +78,13 @@ export async function saveDestination(mode, id, formData, revision) {
   }
 
   const { data, error } = await query.select("id").maybeSingle();
-  if (!error && !data && mode === "edit") return { error: "This destination changed or was deleted while you were editing. Copy any unsaved changes, then reload." };
-  if (error?.code === "23505") return { error: "That slug is already in use.", field: "slug" };
+  if (!error && !data && mode === "edit")
+    return {
+      error:
+        "This destination changed or was deleted while you were editing. Copy any unsaved changes, then reload.",
+    };
+  if (error?.code === "23505")
+    return { error: "That slug is already in use.", field: "slug" };
   if (error || !data)
     return {
       error: "Could not save the change. Refresh the list and try again.",

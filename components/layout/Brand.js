@@ -1,10 +1,16 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export function BrandMark() {
   return (
-    <span className="brand-mark" aria-hidden="true">
-      <span>◇</span>
-    </span>
+    <Image
+      src="/logo.jpg"
+      alt=""
+      width={1080}
+      height={1061}
+      sizes="(min-width: 640px) 48px, 44px"
+      className="brand-mark"
+    />
   );
 }
 

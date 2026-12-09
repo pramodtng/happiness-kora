@@ -99,20 +99,7 @@
   .brand { @apply inline-flex shrink-0 items-center gap-3 text-maroon; }
   .brand strong { @apply block font-serif text-[1.55rem] leading-none sm:text-[1.65rem]; }
   .brand small { @apply mt-1.5 block text-[.63rem] font-bold tracking-[.2em] text-teal uppercase; }
-  .brand-mark { @apply relative grid size-11 shrink-0 place-items-center overflow-hidden rounded-2xl border border-gold/60 bg-maroon text-sm text-amber-light shadow-md sm:size-12; }
-  .brand-mark::before, .brand-mark::after {
-    content: "";
-    position: absolute;
-    width: 16px;
-    height: 16px;
-    border-top: 1px solid #fff6e7;
-    border-left: 1px solid #fff6e7;
-    transform: rotate(45deg) skew(8deg, 8deg);
-    top: 13px;
-    left: 10px;
-  }
-  .brand-mark::after { left: 20px; top: 15px; }
-  .brand-mark span { @apply relative mt-3 grid size-5 place-items-center rounded-full border border-gold/80; }
+  .brand-mark { @apply size-11 shrink-0 rounded-2xl object-contain shadow-md sm:size-12; }
   .menu-toggle { @apply inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-line bg-paper text-maroon hover:border-maroon/30 aria-expanded:border-maroon aria-expanded:bg-maroon aria-expanded:text-white min-[540px]:ml-auto xl:hidden; }
   .header-navigation { @apply hidden max-xl:absolute max-xl:inset-x-4 max-xl:top-[calc(100%+0.5rem)] max-xl:max-h-[calc(100dvh-6rem)] max-xl:overflow-y-auto max-xl:rounded-2xl max-xl:border max-xl:border-line max-xl:bg-surface max-xl:p-3 max-xl:shadow-lg sm:max-xl:right-8 sm:max-xl:left-auto sm:max-xl:w-[25rem] xl:block; }
   .header-navigation[data-open="true"] { @apply block; }
@@ -220,10 +207,11 @@
   .faq-accordion p { @apply max-w-prose pb-5 leading-relaxed text-muted; }
   .site-footer .brand { @apply text-white; }
   .site-footer .brand small { @apply text-amber-light; }
-  .footer-grid { @apply grid gap-x-6 gap-y-7 min-[420px]:grid-cols-2 sm:gap-x-8 lg:grid-cols-[1.3fr_1fr_1fr] lg:gap-x-12; }
+  .footer-grid { @apply grid gap-x-6 gap-y-7 min-[420px]:grid-cols-2 sm:gap-x-8 lg:grid-cols-[1.3fr_repeat(3,minmax(0,1fr))] xl:gap-x-12; }
   .footer-brand { @apply max-w-xs min-[420px]:col-span-2 lg:col-span-1; }
   .footer-cta { @apply mb-9 grid gap-4 rounded-2xl border border-white/15 bg-white/5 p-5 sm:mb-11 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:p-7; }
   .site-footer nav h2 { @apply mb-3; }
+  .footer-grid h2 { @apply underline decoration-gold/50 underline-offset-6; }
   .footer-cta h2 { @apply mb-1 text-3xl sm:text-4xl; }
   .site-footer p, .site-footer li { @apply leading-relaxed text-white/75; }
   .site-footer li { @apply mb-2; }

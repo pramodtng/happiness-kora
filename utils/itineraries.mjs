@@ -28,7 +28,7 @@ export function normalizeItinerary(record) {
     category: record.categories,
     days,
     nights: Number.isFinite(legacyNights) ? legacyNights : days ? days - 1 : undefined,
-    duration: duration || (days ? `${days} Days / ${days - 1} Nights` : ""),
+    duration,
     description: record.description,
     image: "mountain",
     imageUrl: cover?.src,

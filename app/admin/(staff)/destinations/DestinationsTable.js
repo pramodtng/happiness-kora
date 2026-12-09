@@ -29,10 +29,15 @@ export function DestinationsTable({ destinations, saved, filters }) {
           href={contentListHref("/admin/destinations/new", filters)}
           className="button text-sm"
         >
-          <FiPlus aria-hidden="true" size={16} />Add destination
+          <FiPlus aria-hidden="true" size={16} />
+          Add destination
         </Link>
       </div>
-      <ContentListFilters key={JSON.stringify(filters)} href="/admin/destinations" {...filters} />
+      <ContentListFilters
+        key={JSON.stringify(filters)}
+        href="/admin/destinations"
+        {...filters}
+      />
       <p
         role="status"
         className={status ? "mt-3 text-sm text-teal" : "sr-only"}
@@ -49,11 +54,7 @@ export function DestinationsTable({ destinations, saved, filters }) {
           <thead>
             <tr>
               {["Destination", "Photos", "Status", "Actions"].map((heading) => (
-                <th
-                  key={heading}
-                  scope="col"
-                  className="last:text-right"
-                >
+                <th key={heading} scope="col" className="last:text-right">
                   {heading}
                 </th>
               ))}
@@ -63,16 +64,15 @@ export function DestinationsTable({ destinations, saved, filters }) {
             {destinations.length === 0 && (
               <tr>
                 <td colSpan={4} className="py-10 text-center text-muted">
-                  {filters.search || filters.publication ? "No destinations match these filters." : "No destinations yet."}
+                  {filters.search || filters.publication
+                    ? "No destinations match these filters."
+                    : "No destinations yet."}
                 </td>
               </tr>
             )}
             {destinations.map((destination) => (
               <tr key={destination.id} data-record>
-                <th
-                  scope="row"
-                  className="font-semibold wrap-anywhere"
-                >
+                <th scope="row" className="font-semibold wrap-anywhere">
                   {destination.name}
                   <span className="block font-normal text-muted">
                     {destination.slug}
@@ -81,7 +81,8 @@ export function DestinationsTable({ destinations, saved, filters }) {
                 <td>{destination.photoCount}</td>
                 <td>
                   <span
-                    className="admin-table-status" data-published={destination.published}
+                    className="admin-table-status"
+                    data-published={destination.published}
                   >
                     {destination.published ? "Published" : "Draft"}
                   </span>
@@ -89,15 +90,22 @@ export function DestinationsTable({ destinations, saved, filters }) {
                 <td>
                   <div className="flex justify-end gap-2">
                     <Link
-                      href={contentListHref(`/admin/destinations/${destination.id}/edit`, filters)}
-                      className="admin-table-action" data-action="edit" title="Edit"
+                      href={contentListHref(
+                        `/admin/destinations/${destination.id}/edit`,
+                        filters,
+                      )}
+                      className="admin-table-action"
+                      data-action="edit"
+                      title="Edit"
                       aria-label={`Edit ${destination.name}`}
                     >
                       <TableActionIcon action="edit" />
                     </Link>
                     <button
                       type="button"
-                      className="admin-table-action" data-action="delete" title="Delete"
+                      className="admin-table-action"
+                      data-action="delete"
+                      title="Delete"
                       aria-label={`Delete ${destination.name}`}
                       onClick={() => confirmDelete(destination)}
                     >

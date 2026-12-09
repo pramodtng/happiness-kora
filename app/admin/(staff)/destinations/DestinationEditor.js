@@ -7,7 +7,10 @@ import { useActionState, useState } from "react";
 import { formatDestinationSlug } from "@/utils/destination-slug.mjs";
 import { destinationKeys } from "@/utils/destinations.mjs";
 import { saveDestination } from "./actions";
-import { contentListHref, readContentListFilters } from "../content-list-query.mjs";
+import {
+  contentListHref,
+  readContentListFilters,
+} from "../content-list-query.mjs";
 import { GalleryFields } from "../GalleryFields";
 
 const fields = [
@@ -101,7 +104,10 @@ function DestinationFields({ destination, slugError }) {
           ))}
         </select>
       </label>
-      <GalleryFields photos={destination?.cover ?? []} title={destination?.name ?? ""} />
+      <GalleryFields
+        photos={destination?.cover ?? []}
+        title={destination?.name ?? ""}
+      />
       <label className="flex items-center gap-2 text-sm font-semibold">
         <input
           type="checkbox"
@@ -118,7 +124,10 @@ function DestinationFields({ destination, slugError }) {
 export function DestinationEditor({ destination }) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const filters = readContentListFilters({ q: searchParams.get("q"), status: searchParams.get("status") });
+  const filters = readContentListFilters({
+    q: searchParams.get("q"),
+    status: searchParams.get("status"),
+  });
   const listHref = contentListHref("/admin/destinations", filters);
   const [revision] = useState(destination?.revision);
   const [state, action, pending] = useActionState(
@@ -129,7 +138,8 @@ export function DestinationEditor({ destination }) {
         formData,
         revision,
       );
-      if (result.saved) router.replace(contentListHref("/admin/destinations", filters, true));
+      if (result.saved)
+        router.replace(contentListHref("/admin/destinations", filters, true));
       return result;
     },
     {},
