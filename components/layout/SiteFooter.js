@@ -71,7 +71,7 @@ export function SiteFooter() {
                 <div className="grid min-w-0 gap-0.5">
                   <span className="font-semibold">Email</span>
                   <a className="w-fit wrap-anywhere text-white/75 underline underline-offset-4" href="mailto:happinesskora@gmail.com">
-                    kamsangay2017@gmail.com
+                    happinesskoratours@gmail.com
                   </a>
                 </div>
               </div>
