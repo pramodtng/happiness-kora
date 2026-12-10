@@ -4,8 +4,6 @@ import { getSiteUrl } from "@/lib/site-url";
 
 export default async function sitemap() {
   const siteUrl = getSiteUrl();
-  if (!siteUrl) return [];
-
   const { itineraries } = await getItineraries();
   const paths = [
     "/",

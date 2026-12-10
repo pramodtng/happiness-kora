@@ -61,7 +61,7 @@ The `/travel-guide` page uses local content from `data/travel-guide.json`.
 
 ## Search and social previews
 
-Set `SITE_URL` to the public frontend origin before building and starting production. The sitemap lists public pages and published Supabase itineraries. Tour links use their uploaded photo for social previews, so uploaded image URLs must be publicly reachable over HTTPS.
+Production defaults to `https://happinesskora.bt`. Set `SITE_URL` before building and starting production if the canonical origin changes. The sitemap lists public pages and published Supabase itineraries. Tour links use their uploaded photo for social previews, so uploaded image URLs must be publicly reachable over HTTPS.
 
 ## Homepage FAQs
 
