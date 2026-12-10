@@ -86,7 +86,7 @@ export function SiteFooter() {
                     +975 77555577
                   </a>
                   <a className="w-fit text-white/75 underline underline-offset-4" href="tel:+97577991122">
-                    +975 77991122
+                    +975 77119922
                   </a>
                 </div>
               </div>
