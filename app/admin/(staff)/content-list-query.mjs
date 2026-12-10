@@ -1,6 +1,10 @@
 export function readContentListFilters(params) {
-  const search = typeof params.q === "string" ? params.q.trim().slice(0, 100) : "";
-  const publication = params.status === "published" || params.status === "draft" ? params.status : "";
+  const search =
+    typeof params.q === "string" ? params.q.trim().slice(0, 100) : "";
+  const publication =
+    params.status === "published" || params.status === "draft"
+      ? params.status
+      : "";
   return { search, publication };
 }
 

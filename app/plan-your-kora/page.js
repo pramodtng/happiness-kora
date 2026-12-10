@@ -37,7 +37,9 @@ export default function EnquiryPage() {
       />
       <Suspense
         fallback={
-          <div className="section site-container"><LoadingIndicator label="Loading enquiry form…" /></div>
+          <div className="section site-container">
+            <LoadingIndicator label="Loading enquiry form…" />
+          </div>
         }
       >
         <PublishedEnquiryForm />

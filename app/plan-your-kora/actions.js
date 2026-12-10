@@ -45,7 +45,11 @@ export async function submitEnquiry(attemptId, _previousState, formData) {
         "Content-Type": "application/json",
         Prefer: "resolution=ignore-duplicates,return=minimal",
       },
-      body: JSON.stringify({ ...fields, children_count: childrenCount, submission_key: submissionKey }),
+      body: JSON.stringify({
+        ...fields,
+        children_count: childrenCount,
+        submission_key: submissionKey,
+      }),
       redirect: "error",
       signal: AbortSignal.timeout(8000),
       cache: "no-store",
@@ -54,7 +58,9 @@ export async function submitEnquiry(attemptId, _previousState, formData) {
       revalidatePath("/admin/enquiries");
       return { success: true };
     }
-    console.error("Supabase travel enquiry write failed", { status: response.status });
+    console.error("Supabase travel enquiry write failed", {
+      status: response.status,
+    });
   } catch {
     console.error("Supabase travel enquiry service could not be reached");
   }

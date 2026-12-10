@@ -23,6 +23,9 @@ const displayFont = localFont({
 });
 
 export const metadata = {
+  verification: {
+    google: "OAmdSNMR31bDuaCAK6ODLCny6c8hv4MUXG0sMf7vPJ4",
+  },
   title: {
     default: "Happiness Kora | Bhutan Tours & Sacred Journeys",
     template: "%s | Happiness Kora",
